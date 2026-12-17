@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Gift Card Tracker</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">PERSONAL DASHBOARD</p>
+        <h1>Gift Card Tracker</h1>
+        <p class="muted">Monitor cards and get notified when an approved integration detects activation.</p>
+      </div>
+      <span class="pill"><span class="dot"></span> 5-minute schedule</span>
+    </header>
+
+    <section class="summary">
+      <div><span class="muted">Cards tracked</span><strong id="card-count">0</strong></div>
+      <div><span class="muted">Active cards</span><strong id="active-count">0</strong></div>
+      <div><span class="muted">Next check</span><strong>Within 5 min</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Add a gift card</h2></div>
+      <form id="add-form">
+        <label>Brand or retailer<input name="brand" placeholder="e.g. Amazon, Apple, One4all" required></label>
+        <label>Card nickname<input name="label" placeholder="e.g. Birthday card" required></label>
+        <label>Last 4 characters only<input name="last4" maxlength="4" minlength="1" placeholder="1234" required></label>
+        <p class="hint">Do not enter a full card number, PIN, CVV or redemption code.</p>
+        <button type="submit">Add card</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Your cards</h2>
+        <button class="secondary" id="check-now">Check now</button>
+      </div>
+      <div id="cards" class="cards"><p class="muted">No cards added yet.</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Notifications</h2></div>
+      <div class="notify-row"><div><strong>Push notifications</strong><p class="muted">Browser/device alerts</p></div><button class="secondary" id="enable-push">Enable push</button></div>
+      <p class="hint">Email and SMS require server-side provider credentials in the .env file. Never put API keys in browser code.</p>
+      <p id="notice" class="notice" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Recent activity</h2>
+      <div id="events"><p class="muted">No activity yet.</p></div>
+    </section>
+    <footer>Starter build · Retailer integrations must be authorised and configured separately.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
